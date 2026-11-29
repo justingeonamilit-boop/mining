@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+database/database.sqlite
+node_modules
+public/build
+public/hot
+tests
+vendor
+.vercel

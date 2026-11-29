@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        if (! Schema::hasColumn('organizations', 'is_company')) {
+            Schema::table('organizations', function (Blueprint $table): void {
+                $table->boolean('is_company')->default(false)->index()->after('slug');
+            });
+        }
+
+        DB::table('organizations')
+            ->where('slug', config('platform.default_organization_slug', 'julz-gold-ore-mining'))
+            ->update(['is_company' => true]);
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        if (Schema::hasColumn('organizations', 'is_company')) {
+            Schema::table('organizations', function (Blueprint $table): void {
+                $table->dropColumn('is_company');
+            });
+        }
+    }
+};

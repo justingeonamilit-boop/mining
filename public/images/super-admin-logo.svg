@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgGradient)" filter="url(#shadow)"/>
+
+  <!-- Outer Ring -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGradient)" stroke-width="3" opacity="0.6"/>
+
+  <!-- Crown -->
+  <path d="M45 70 L45 50 L65 65 L85 40 L100 60 L115 40 L135 65 L155 50 L155 70 Z" 
+        fill="url(#goldGradient)" filter="url(#shadow)"/>
+
+  <!-- Shield Base -->
+  <path d="M100 75 C60 75 45 95 45 115 C45 145 70 165 100 180 C130 165 155 145 155 115 C155 95 140 75 100 75 Z" 
+        fill="url(#bgGradient)" stroke="url(#goldGradient)" stroke-width="3"/>
+
+  <!-- Inner Shield -->
+  <path d="M100 85 C65 85 52 102 52 118 C52 142 73 158 100 170 C127 158 148 142 148 118 C148 102 135 85 100 85 Z" 
+        fill="none" stroke="url(#goldGradient)" stroke-width="2" opacity="0.4"/>
+
+  <!-- QR Code Symbol -->
+  <rect x="75" y="95" width="50" height="50" rx="4" fill="url(#accentGradient)" opacity="0.3"/>
+  <rect x="80" y="100" width="15" height="15" fill="url(#goldGradient)"/>
+  <rect x="105" y="100" width="15" height="15" fill="url(#goldGradient)"/>
+  <rect x="80" y="125" width="15" height="15" fill="url(#goldGradient)"/>
+  <rect x="105" y="125" width="15" height="15" fill="url(#goldGradient)"/>
+  <rect x="92" y="107" width="16" height="16" fill="#1e293b"/>
+
+  <!-- Admin Badge -->
+  <circle cx="100" cy="155" r="12" fill="url(#goldGradient)" filter="url(#shadow)"/>
+  <text x="100" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#0f172a">SA</text>
+
+  <!-- Star decorations -->
+  <polygon points="55,85 58,92 65,92 60,97 62,104 55,100 48,104 50,97 45,92 52,92" fill="url(#goldGradient)" opacity="0.8"/>
+  <polygon points="145,85 148,92 155,92 150,97 152,104 145,100 138,104 140,97 135,92 142,92" fill="url(#goldGradient)" opacity="0.8"/>
+</svg>
