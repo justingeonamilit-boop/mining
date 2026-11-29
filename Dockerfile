@@ -52,10 +52,14 @@ RUN printf '<VirtualHost *:10000>\n\
     </Directory>\n\
 </VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
 
-# Laravel permissions
-RUN chown -R www-data:www-data storage bootstrap/cache \
+# Laravel permissions and session directories
+RUN mkdir -p storage/framework/sessions \
+    storage/framework/views \
+    storage/framework/cache \
+    storage/logs \
+    bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
-
 ENV PORT=10000
 
 EXPOSE 10000
