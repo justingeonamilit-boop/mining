@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Middleware\Authenticate;
@@ -17,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Trust Render's reverse proxy for HTTPS detection
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'auth' => Authenticate::class,
             'guest' => RedirectIfAuthenticated::class,
