@@ -9,3 +9,7 @@ public/hot
 tests
 vendor
 .vercel
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
