@@ -23,7 +23,7 @@ Route::get('/csrf-token', function () {
     return response()->json([
         'token' => csrf_token(),
     ]);
-})->name('csrf.token');
+})->middleware('web')->name('csrf.token');
 
 Route::get('/subscribe', function () {
     return view('vue-app');

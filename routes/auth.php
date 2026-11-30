@@ -34,6 +34,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('login', [AuthenticatedSessionController::class, 'store'])
+    ->middleware('web')
     ->name('login.store');
 
 Route::middleware('auth')->group(function () {
