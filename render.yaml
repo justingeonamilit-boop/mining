@@ -17,6 +17,10 @@ services:
         value: stderr
       - key: SESSION_DRIVER
         value: database
+      - key: SESSION_CONNECTION
+        value: pgsql
+      - key: SESSION_TABLE
+        value: sessions
       - key: SESSION_PATH
         value: /
       - key: SESSION_SECURE_COOKIE
